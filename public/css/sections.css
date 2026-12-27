@@ -16,7 +16,7 @@
 .hero { position: relative; padding: 140px 0 80px; overflow: hidden; }
 .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
 .hero-copy { display: grid; gap: 24px; justify-items: start; }
-.hero h1 { font-size: clamp(38px, 4.6vw, 64px); }
+.hero h1 { font-size: clamp(42px, 5.2vw, 72px); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .hero-stats { display: flex; gap: 34px; margin-top: 8px; }
 .hero-stats b { display: block; font-size: 28px; letter-spacing: -.02em; }
@@ -57,7 +57,7 @@
 
 /* Marquee strip */
 .strip { background: var(--grad); color: #fff; overflow: hidden; padding: 18px 0; transform: rotate(-1.2deg); margin: 0 -20px; }
-.strip-track { display: flex; gap: 48px; width: max-content; animation: marquee 32s linear infinite; font: 700 20px "Syne"; white-space: nowrap; }
+.strip-track { display: flex; gap: 48px; width: max-content; animation: marquee 32s linear infinite; font: 700 20px var(--font); letter-spacing: -.01em; white-space: nowrap; }
 .strip-track span::before { content: "✦"; margin-right: 48px; opacity: .7; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 

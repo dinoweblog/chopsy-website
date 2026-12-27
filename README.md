@@ -51,5 +51,5 @@ sips -s format jpeg -s formatOptions 80 -Z 1100 $APP/store/screenshots/1-home.pn
 
 ## Credits
 
-Fonts: Syne and DM Mono (SIL Open Font License 1.1). Google Play and the Google
+Font: Plus Jakarta Sans (SIL Open Font License 1.1, self-hosted in public/fonts). Google Play and the Google
 Play logo are trademarks of Google LLC.

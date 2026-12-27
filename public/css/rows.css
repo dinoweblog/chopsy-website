@@ -22,7 +22,7 @@
 /* How it works */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
 .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; position: relative; display: grid; gap: 10px; }
-.step::before { counter-increment: s; content: "0" counter(s); font: 500 14px "DM Mono"; color: var(--coral); letter-spacing: .12em; }
+.step::before { counter-increment: s; content: "0" counter(s); font: 700 13px var(--font); color: var(--coral); letter-spacing: .1em; }
 .step p { color: var(--sub); font-size: 15px; }
 @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
