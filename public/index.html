@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/sections.css">
 <link rel="stylesheet" href="/css/rows.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/demo.css">
+<link rel="stylesheet" href="/css/playground.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chopsy","operatingSystem":"Android","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"url":"https://chopsy.co.in/","downloadUrl":"https://play.google.com/store/apps/details?id=com.chopsy.app"}
 </script>
@@ -30,6 +33,7 @@
     <a class="brand" href="/"><img src="/img/mark.png" alt="" width="38" height="38">Chopsy</a>
     <div class="nav-links">
       <a href="#features">Features</a>
+      <a href="#demo">Live demo</a>
       <a href="#how">How it works</a>
       <a href="#screens">Screens</a>
       <a href="#faq">FAQ</a>
@@ -43,7 +47,7 @@
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
     <div class="hero-copy reveal">
-      <span class="tag">● Made for India · Free</span>
+      <span class="tag">● Made for <span class="rotator"><span>dinners</span><span>trips</span><span>flatmates</span><span>office lunches</span><span>birthdays</span></span></span>
       <h1><span style="white-space:nowrap">Scan the bill.</span><br><span class="grad-text">Split it fairly.</span></h1>
       <p class="lead">Chopsy reads any restaurant or shop bill, lets you tap who had what, and tells everyone exactly what they owe — tax, service charge and discounts included. Friends pay you back by UPI in one tap.</p>
       <div class="hero-cta">
@@ -56,13 +60,14 @@
         <div><b>100%</b><span>bills read on your phone</span></div>
       </div>
     </div>
-    <div class="hero-visual reveal">
+    <div class="hero-visual reveal"><div class="tilt">
       <div class="phone p3"><img src="/img/screens/trip.jpg" alt="Trip settle-up screen" loading="lazy"></div>
       <div class="phone p2"><img src="/img/screens/insights.jpg" alt="Spending insights screen" loading="lazy"></div>
       <div class="phone p1"><img src="/img/screens/home.jpg" alt="Chopsy home screen showing money owed to you"></div>
       <div class="chip c1"><i>✅</i><div>Aarav paid ₹442<small>via UPI · just now</small></div></div>
       <div class="chip c2"><i>🍺</i><div>Drinks only for drinkers<small>Smart split</small></div></div>
       <div class="chip c3"><i>✈️</i><div>16 shares → 4 payments<small>Goa Trip 2026</small></div></div>
+    </div>
     </div>
   </div>
 </header>
@@ -73,6 +78,54 @@
     <span>Scan any bill</span><span>Split by item</span><span>UPI pay links</span><span>Trips</span><span>Monthly rent &amp; Wi-Fi</span><span>Spending insights</span><span>WhatsApp reminders</span><span>No ads</span>
   </div>
 </div>
+<section class="section demo-sec" id="demo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Live demo</span>
+      <h2>Watch a bill <span class="grad-text">split itself</span></h2>
+      <p class="lead">A real dinner for four. Chopsy reads it, sends every item to whoever had it, and settles up.</p>
+    </div>
+
+    <div class="demo" id="splitDemo" data-step="0">
+      <div class="receipt" aria-label="Sample bill">
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="r-head"><b>THE BEER CAFE</b><small>Koregaon Park, Pune · Table 7</small></div>
+        <ul class="r-items">
+          <li data-to="dinesh,aarav,rohan"><span>Kingfisher Beer ×4</span><b>₹1,200</b></li>
+          <li data-to="aarav,rohan"><span>Chicken Tikka</span><b>₹420</b></li>
+          <li data-to="dinesh,aarav,priya,rohan"><span>Paneer Tikka</span><b>₹360</b></li>
+          <li data-to="priya,dinesh"><span>Fresh Lime Soda ×2</span><b>₹240</b></li>
+          <li data-to="dinesh,aarav,priya,rohan"><span>Butter Naan ×4</span><b>₹280</b></li>
+        </ul>
+        <div class="r-tax">
+          <div class="svc"><span>Service charge 10%</span><b>₹250</b></div>
+          <div><span>GST 5%</span><b>₹125</b></div>
+        </div>
+        <div class="r-total"><span>Total</span><b class="total-num">₹2,875</b></div>
+        <div class="stamp" aria-hidden="true">SETTLED</div>
+      </div>
+
+      <div class="demo-mid" aria-hidden="true">
+        <div class="demo-status"><span class="dot"></span><span class="status-text">Ready</span></div>
+        <svg class="demo-arrow" viewBox="0 0 120 40"><path d="M2 20 C40 0, 80 40, 118 20" /></svg>
+      </div>
+
+      <div class="people">
+        <div class="person" data-id="dinesh"><img src="/img/avatars/dinesh.png" alt="" width="56" height="56"><div><b>Dinesh</b><small>paid the bill</small></div><span class="amt" data-final="714">₹0</span></div>
+        <div class="person" data-id="aarav"><img src="/img/avatars/aarav.png" alt="" width="56" height="56"><div><b>Aarav</b><small>beer · chicken</small></div><span class="amt" data-final="808.5">₹0</span></div>
+        <div class="person" data-id="priya"><img src="/img/avatars/priya.png" alt="" width="56" height="56"><div><b>Priya</b><small>no beer, no chicken</small></div><span class="amt" data-final="294">₹0</span></div>
+        <div class="person" data-id="rohan"><img src="/img/avatars/rohan.png" alt="" width="56" height="56"><div><b>Rohan</b><small>beer · chicken</small></div><span class="amt" data-final="808.5">₹0</span></div>
+        <div class="demo-note"><b>Service charge removed</b> — it's optional in India. GST shared in proportion to what each person had.</div>
+      </div>
+    </div>
+
+    <div class="demo-controls reveal">
+      <button class="btn btn-primary" id="demoPlay" type="button">▶ Split this bill</button>
+      <button class="btn btn-ghost" id="demoReset" type="button">↺ Replay</button>
+    </div>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</section>
 <section class="section" id="features">
   <div class="wrap">
     <div class="section-head reveal">
@@ -148,6 +201,40 @@
       <div class="step reveal"><h3>Add people</h3><p>Pick friends, a group, or type a phone number for anyone not on the app yet.</p></div>
       <div class="step reveal"><h3>Assign</h3><p>Tap who had what, or use Smart split. Compare "equal" vs "by item" side by side.</p></div>
       <div class="step reveal"><h3>Settle</h3><p>Share on WhatsApp. Friends pay by UPI, you mark it paid. Done.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section play-sec" id="try">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Try it yourself</span>
+      <h2>Tap who had what. <span class="grad-text">Watch it change.</span></h2>
+      <p class="lead">The same bill, your rules. This uses the exact maths inside Chopsy.</p>
+    </div>
+    <div class="playground reveal" id="playground">
+      <div class="pg-left">
+        <div class="pg-row">
+          <div class="pg-label">🍺 Who had the beer? <small>₹1,200</small></div>
+          <div class="chips" data-item="beer"></div>
+        </div>
+        <div class="pg-row">
+          <div class="pg-label">🍗 Who had the chicken? <small>₹420</small></div>
+          <div class="chips" data-item="chicken"></div>
+        </div>
+        <div class="pg-row">
+          <div class="pg-label">🎂 Birthday treat <small>they pay nothing</small></div>
+          <div class="chips single" data-item="birthday"></div>
+        </div>
+        <div class="pg-row pg-toggle">
+          <label class="switch"><input type="checkbox" id="pgService"><span></span></label>
+          <div><b>Keep the 10% service charge</b><small>Optional in India — most people ask to remove it.</small></div>
+        </div>
+      </div>
+      <div class="pg-right">
+        <div class="pg-total"><small>BILL TOTAL</small><b id="pgTotal">₹2,625</b></div>
+        <div class="bars" id="pgBars"></div>
+        <div class="pg-compare" id="pgCompare"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -303,5 +390,10 @@
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/hero.js" defer></script>
+<script src="/js/motion.js" defer></script>
+<script src="/js/confetti.js" defer></script>
+<script src="/js/demo.js" defer></script>
+<script src="/js/playground.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<section class="section demo-sec" id="demo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Live demo</span>
+      <h2>Watch a bill <span class="grad-text">split itself</span></h2>
+      <p class="lead">A real dinner for four. Chopsy reads it, sends every item to whoever had it, and settles up.</p>
+    </div>
+
+    <div class="demo" id="splitDemo" data-step="0">
+      <div class="receipt" aria-label="Sample bill">
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="r-head"><b>THE BEER CAFE</b><small>Koregaon Park, Pune · Table 7</small></div>
+        <ul class="r-items">
+          <li data-to="dinesh,aarav,rohan"><span>Kingfisher Beer ×4</span><b>₹1,200</b></li>
+          <li data-to="aarav,rohan"><span>Chicken Tikka</span><b>₹420</b></li>
+          <li data-to="dinesh,aarav,priya,rohan"><span>Paneer Tikka</span><b>₹360</b></li>
+          <li data-to="priya,dinesh"><span>Fresh Lime Soda ×2</span><b>₹240</b></li>
+          <li data-to="dinesh,aarav,priya,rohan"><span>Butter Naan ×4</span><b>₹280</b></li>
+        </ul>
+        <div class="r-tax">
+          <div class="svc"><span>Service charge 10%</span><b>₹250</b></div>
+          <div><span>GST 5%</span><b>₹125</b></div>
+        </div>
+        <div class="r-total"><span>Total</span><b class="total-num">₹2,875</b></div>
+        <div class="stamp" aria-hidden="true">SETTLED</div>
+      </div>
+
+      <div class="demo-mid" aria-hidden="true">
+        <div class="demo-status"><span class="dot"></span><span class="status-text">Ready</span></div>
+        <svg class="demo-arrow" viewBox="0 0 120 40"><path d="M2 20 C40 0, 80 40, 118 20" /></svg>
+      </div>
+
+      <div class="people">
+        <div class="person" data-id="dinesh"><img src="/img/avatars/dinesh.png" alt="" width="56" height="56"><div><b>Dinesh</b><small>paid the bill</small></div><span class="amt" data-final="714">₹0</span></div>
+        <div class="person" data-id="aarav"><img src="/img/avatars/aarav.png" alt="" width="56" height="56"><div><b>Aarav</b><small>beer · chicken</small></div><span class="amt" data-final="808.5">₹0</span></div>
+        <div class="person" data-id="priya"><img src="/img/avatars/priya.png" alt="" width="56" height="56"><div><b>Priya</b><small>no beer, no chicken</small></div><span class="amt" data-final="294">₹0</span></div>
+        <div class="person" data-id="rohan"><img src="/img/avatars/rohan.png" alt="" width="56" height="56"><div><b>Rohan</b><small>beer · chicken</small></div><span class="amt" data-final="808.5">₹0</span></div>
+        <div class="demo-note"><b>Service charge removed</b> — it's optional in India. GST shared in proportion to what each person had.</div>
+      </div>
+    </div>
+
+    <div class="demo-controls reveal">
+      <button class="btn btn-primary" id="demoPlay" type="button">▶ Split this bill</button>
+      <button class="btn btn-ghost" id="demoReset" type="button">↺ Replay</button>
+    </div>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</section>

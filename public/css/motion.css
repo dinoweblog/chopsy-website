@@ -1,0 +1,41 @@
+/* Chopsy website: motion extras (hero, cards, steps, gallery, progress bar). */
+
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 60; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Hero: word reveal, rotating word, floating rupees, mouse tilt */
+.word { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(4deg); filter: blur(6px); animation: wordIn .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
+.rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; height: 1.3em; }
+.rotator span { grid-area: 1 / 1; transform: translateY(110%); opacity: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s; white-space: nowrap; }
+.rotator span.on { transform: none; opacity: 1; }
+.rotator span.out { transform: translateY(-110%); opacity: 0; }
+.rupees { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.rupees i { position: absolute; bottom: -60px; font-style: normal; font-weight: 800; color: var(--coral); opacity: .13; animation: rise linear infinite; }
+@keyframes rise { to { transform: translateY(-120vh) rotate(var(--r, 30deg)); } }
+.hero-visual { perspective: 1200px; }
+.hero-visual .tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease-out; }
+
+/* Cards: cursor spotlight + 3D tilt (JS sets --mx/--my and transform) */
+.card { --mx: 50%; --my: 50%; will-change: transform; }
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 123, 92, .16), transparent 45%);
+}
+.card > * { position: relative; z-index: 1; }
+.card.hot::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, .25), transparent 45%); }
+.card:hover::before { opacity: 1; }
+.card:hover { transform: none; }
+
+/* Steps: progress line that fills while scrolling */
+.steps { position: relative; }
+.steps-line { position: absolute; left: 4%; right: 4%; top: -22px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.steps-line b { display: block; height: 100%; width: 100%; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 960px) { .steps-line { display: none; } }
+
+/* Magnetic buttons (JS sets translate) */
+.magnetic { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; opacity: 1; transform: none; filter: none; }
+  .rupees { display: none; }
+}
