@@ -6,16 +6,16 @@
   const root = document.getElementById("playground");
   if (!root) return;
   const P = [
-    { id: "dinesh", name: "Dinesh" },
+    { id: "arjun", name: "Arjun" },
     { id: "aarav", name: "Aarav" },
     { id: "priya", name: "Priya" },
     { id: "rohan", name: "Rohan" },
   ];
   const ITEMS = {
-    beer: { price: 1200, who: new Set(["dinesh", "aarav", "rohan"]) },
+    beer: { price: 1200, who: new Set(["arjun", "aarav", "rohan"]) },
     chicken: { price: 420, who: new Set(["aarav", "rohan"]) },
     paneer: { price: 360, who: null },
-    soda: { price: 240, who: new Set(["priya", "dinesh"]) },
+    soda: { price: 240, who: new Set(["priya", "arjun"]) },
     naan: { price: 280, who: null },
   };
   const GST = 0.05, SERVICE = 0.1;
