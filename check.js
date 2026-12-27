@@ -5,28 +5,39 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "public");
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 let bad = 0;
 const fail = (m) => (bad++, console.log("FAIL", m));
+const PAGES = ["index.html", "privacy/index.html", "delete-account/index.html", "404.html"];
+const ROUTES = new Set(["/", "/privacy", "/delete-account", "/pay"]);
 
-for (const m of html.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
-  const p = m[1];
-  if (["/privacy", "/delete-account", "/pay", "/"].includes(p)) continue; // served by the worker / root
-  if (!fs.existsSync(path.join(root, p))) fail(`missing file ${p}`);
+for (const page of PAGES) {
+  if (!fs.existsSync(path.join(root, page))) {
+    fail(`missing page ${page}`);
+    continue;
+  }
+  const html = fs.readFileSync(path.join(root, page), "utf8");
+  for (const m of html.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)) {
+    const p = m[1];
+    if (ROUTES.has(p)) continue;
+    if (!fs.existsSync(path.join(root, p))) fail(`${page}: missing file ${p}`);
+  }
+  const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(`${page}: anchor #${m[1]} has no target`);
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) fail(`${page}: img without alt`);
+  for (const tag of ["section", "div", "article", "details", "header", "nav", "footer", "ul", "ol", "table", "a", "main"]) {
+    const open = (html.match(new RegExp(`<${tag}\\b`, "g")) || []).length;
+    const close = (html.match(new RegExp(`</${tag}>`, "g")) || []).length;
+    if (open !== close) fail(`${page}: <${tag}> open ${open} vs close ${close}`);
+  }
+  if (/\{\{[A-Z]+\}\}/.test(html)) fail(`${page}: unfilled template placeholder`);
+}
+const privacy = fs.readFileSync(path.join(root, "privacy/index.html"), "utf8");
+for (const must of ["UPI ID", "Delete your account", "chopsy.support@gmail.com", "Digital Personal Data Protection Act"]) {
+  if (!privacy.includes(must)) fail(`privacy page lost text: ${must}`);
 }
 for (const css of fs.readdirSync(path.join(root, "css"))) {
   const s = fs.readFileSync(path.join(root, "css", css), "utf8");
   for (const m of s.matchAll(/url\("(\/[^"]+)"\)/g)) if (!fs.existsSync(path.join(root, m[1]))) fail(`${css}: missing ${m[1]}`);
-}
-const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
-for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(`anchor #${m[1]} has no target`);
-for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) fail(`img without alt: ${m[0].slice(0, 80)}`);
-
-// Tag balance for the block elements we use.
-for (const tag of ["section", "div", "article", "details", "header", "nav", "footer", "ul", "a"]) {
-  const open = (html.match(new RegExp(`<${tag}\\b`, "g")) || []).length;
-  const close = (html.match(new RegExp(`</${tag}>`, "g")) || []).length;
-  if (open !== close) fail(`<${tag}> open ${open} vs close ${close}`);
 }
 const kb = (f) => Math.round(fs.statSync(path.join(root, f)).size / 1024);
 const total = (dir) => fs.readdirSync(path.join(root, dir), { recursive: true }).filter((f) => fs.statSync(path.join(root, dir, f)).isFile()).reduce((s, f) => s + kb(path.join(dir, f)), 0);
