@@ -37,11 +37,16 @@
 .gallery:focus-visible { box-shadow: inset 0 0 0 3px rgba(255, 78, 80, .35); border-radius: 20px; }
 .has-js .gallery { cursor: grab; }
 .gallery.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-.gal-btn { position: absolute; top: calc(50% - 30px); width: 52px; height: 52px; border-radius: 50%; border: 0;
-  display: grid; place-items: center; background: #fff; color: var(--ink); cursor: pointer; z-index: 2;
-  box-shadow: 0 10px 28px -10px rgba(122, 30, 31, .45); transition: transform .2s, background .2s, color .2s; }
-.gal-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.gal-btn:hover { background: var(--coral); color: #fff; transform: scale(1.06); }
+/* Arrows: see-through frosted glass so the screenshots show behind them. */
+.gal-btn { position: absolute; top: calc(50% - 30px); width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; z-index: 2; color: var(--ink);
+  background: rgba(255, 255, 255, .28); border: 1px solid rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px -12px rgba(122, 30, 31, .35); transition: transform .2s, background .2s, color .2s, border-color .2s; }
+.gal-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, .7)); }
+.gal-btn:hover { background: rgba(255, 78, 80, .78); border-color: rgba(255, 255, 255, .35); color: #fff; transform: scale(1.06); }
+.gal-btn:hover svg { filter: none; }
 .gal-btn:focus-visible { outline: 3px solid rgba(255, 78, 80, .45); outline-offset: 2px; }
 .gal-prev { left: 18px; }
 .gal-next { right: 18px; }
