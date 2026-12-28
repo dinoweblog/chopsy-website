@@ -64,22 +64,4 @@
     }
   }, { passive: true });
   onFrame();
-
-  const gal = document.querySelector(".gallery");
-  if (gal && !reduce) {
-    let paused = false;
-    gal.classList.add("auto");
-    ["mouseenter", "touchstart", "focusin"].forEach((ev) => gal.addEventListener(ev, () => (paused = true), { passive: true }));
-    ["mouseleave", "touchend", "focusout"].forEach((ev) => gal.addEventListener(ev, () => setTimeout(() => (paused = false), 1500), { passive: true }));
-    let visible = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver((es) => (visible = es[0].isIntersecting)).observe(gal);
-    const drift = () => {
-      if (visible && !paused) {
-        gal.scrollLeft += 0.6;
-        if (gal.scrollLeft >= gal.scrollWidth - gal.clientWidth - 1) gal.scrollLeft = 0;
-      }
-      requestAnimationFrame(drift);
-    };
-    requestAnimationFrame(drift);
-  }
 })();
